@@ -1,4 +1,6 @@
 #include <tuple>
+#include <cstdlib>
+#include <cstdint>
 
 #include "vulkan_loader.h"
 
@@ -10,6 +12,11 @@
 namespace dxvk::vk {
 
   static std::pair<HMODULE, PFN_vkGetInstanceProcAddr> loadVulkanLibrary() {
+    // The launcher supplies the Vulkan entry point used by its SDL surface.
+    if (const char* address = std::getenv("VK_GET_INSTANCE_PROC_ADDR")) {
+      auto proc = reinterpret_cast<PFN_vkGetInstanceProcAddr>(std::strtoull(address, nullptr, 16));
+      if (proc) return { nullptr, proc };
+    }
     static const std::array dllNames = {
 #ifdef _WIN32
       "winevulkan.dll",
