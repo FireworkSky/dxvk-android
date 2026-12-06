@@ -144,7 +144,7 @@ else
     endif
     dxvk_version += [ padded ]
   endforeach
-  dxvk_so_version = {'version': dxvk_abi_version + '.' + dxvk_version[0] + dxvk_version[1] + dxvk_version[2]}
+  dxvk_so_version = {}
 
   wrc           = find_program('touch')
   wrc_generator = generator(wrc, output : [ '@BASENAME@_ignored.h' ], arguments : [ '@OUTPUT@' ] )
@@ -156,7 +156,7 @@ else
   ]
 
   lib_sdl3 = dependency('sdl3', required: get_option('native_sdl3'))
-  lib_sdl2 = dependency('sdl2', required: get_option('native_sdl2'))
+  lib_sdl2 = declare_dependency(include_directories: include_directories('D:/tml-release-140-141/external/SDL/include'))
   lib_glfw = dependency('glfw3', required: get_option('native_glfw'))
   if lib_sdl3.found()
     compiler_args += ['-DDXVK_WSI_SDL3']
